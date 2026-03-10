@@ -19,7 +19,7 @@ def patch_login_context():
 		context = frappe_login._original_get_context(context)
 		
 		# Override app_name for login page
-		context["app_name"] = "NACST Database"
+		context["app_name"] = "IRPMS Database"
 		
 		return context
 	

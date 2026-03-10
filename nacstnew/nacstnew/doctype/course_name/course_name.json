@@ -1,12 +1,18 @@
 {
  "actions": [],
+ "allow_copy": 1,
  "autoname": "field:course_name",
  "creation": "2025-12-26 11:17:25.367890",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "course_name",
-  "course_abbreviation"
+  "course_abbreviation",
+  "lft",
+  "rgt",
+  "is_group",
+  "old_parent",
+  "parent_course_name"
  ],
  "fields": [
   {
@@ -21,16 +27,54 @@
    "fieldname": "course_abbreviation",
    "fieldtype": "Data",
    "label": "Course Abbreviation"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "Course Name"
+  },
+  {
+   "fieldname": "parent_course_name",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Course Name",
+   "options": "Course Name"
   }
  ],
  "grid_page_length": 50,
+ "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
+ "is_tree": 1,
  "links": [],
- "modified": "2025-12-31 15:21:53.786573",
+ "modified": "2026-03-02 16:24:58.304182",
  "modified_by": "Administrator",
  "module": "Nacstnew",
  "name": "Course Name",
  "naming_rule": "By fieldname",
+ "nsm_parent_field": "parent_course_name",
  "owner": "Administrator",
  "permissions": [
   {

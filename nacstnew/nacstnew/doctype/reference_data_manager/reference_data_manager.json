@@ -1,40 +1,29 @@
 {
  "actions": [],
- "creation": "2026-01-20 09:21:36.460570",
+ "allow_rename": 1,
+ "creation": "2026-02-27 15:39:04.547775",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "unit",
   "rank",
   "course",
-  "column_break_qgvn",
+  "column_break_ebhf",
   "course_name",
   "mission_name",
   "personnel_category",
-  "column_break_wqjw",
+  "column_break_lloz",
   "grade",
   "year",
   "state",
-  "section_break_bnrv",
+  "section_break_scyn",
   "type_of_commission",
-  "column_break_laeh",
+  "column_break_isxh",
   "commander_appointment",
-  "column_break_bjvz",
+  "column_break_otyp",
   "appointment"
  ],
  "fields": [
-  {
-   "fieldname": "year",
-   "fieldtype": "Link",
-   "label": "Year",
-   "options": "Year"
-  },
-  {
-   "fieldname": "state",
-   "fieldtype": "Link",
-   "label": "State",
-   "options": "State"
-  },
   {
    "fieldname": "unit",
    "fieldtype": "Link",
@@ -48,44 +37,19 @@
    "options": "Rank"
   },
   {
-   "fieldname": "commander_appointment",
-   "fieldtype": "Link",
-   "label": "Commander Appointment",
-   "options": "Commander Appointment"
-  },
-  {
-   "fieldname": "type_of_commission",
-   "fieldtype": "Link",
-   "label": "Type of Commission",
-   "options": "Type of Commission"
-  },
-  {
-   "fieldname": "grade",
-   "fieldtype": "Link",
-   "label": "Grade",
-   "options": "Grade"
-  },
-  {
    "fieldname": "course",
    "fieldtype": "Link",
    "label": "Course",
    "options": "Course"
   },
   {
-   "fieldname": "appointment",
-   "fieldtype": "Link",
-   "label": "Appointment",
-   "options": "Appointment"
-  },
-  {
-   "fieldname": "column_break_qgvn",
+   "fieldname": "column_break_ebhf",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "course_name",
-   "fieldtype": "Link",
-   "label": "Course Name",
-   "options": "Course Name"
+   "fieldtype": "Data",
+   "label": "Course Name"
   },
   {
    "fieldname": "mission_name",
@@ -100,28 +64,62 @@
    "options": "Personnel Category"
   },
   {
-   "fieldname": "column_break_wqjw",
+   "fieldname": "column_break_lloz",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "section_break_bnrv",
+   "fieldname": "grade",
+   "fieldtype": "Link",
+   "label": "Grade",
+   "options": "Grade"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Link",
+   "label": "Year",
+   "options": "Year"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "label": "State",
+   "options": "State"
+  },
+  {
+   "fieldname": "section_break_scyn",
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "column_break_laeh",
+   "fieldname": "type_of_commission",
+   "fieldtype": "Link",
+   "label": "Type of Commission",
+   "options": "Type of Commission"
+  },
+  {
+   "fieldname": "column_break_isxh",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "column_break_bjvz",
+   "fieldname": "commander_appointment",
+   "fieldtype": "Link",
+   "label": "Commander Appointment",
+   "options": "Commander Appointment"
+  },
+  {
+   "fieldname": "column_break_otyp",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "appointment",
+   "fieldtype": "Link",
+   "label": "Appointment",
+   "options": "Appointment"
   }
  ],
  "grid_page_length": 50,
- "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
- "issingle": 1,
  "links": [],
- "modified": "2026-01-20 09:24:26.766636",
+ "modified": "2026-02-27 15:46:22.417954",
  "modified_by": "Administrator",
  "module": "Nacstnew",
  "name": "Reference Data Manager",
@@ -131,19 +129,11 @@
    "create": 1,
    "delete": 1,
    "email": 1,
+   "export": 1,
    "print": 1,
    "read": 1,
+   "report": 1,
    "role": "System Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "print": 1,
-   "read": 1,
-   "role": "Reference Data Creator",
    "share": 1,
    "write": 1
   }

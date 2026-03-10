@@ -1,0 +1,56 @@
+{
+	"info": {
+		"name": "Personnel API",
+		"description": "API collection for Personnel doctype operations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Personnel",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "api_key:api_secret",
+						"description": "Replace with your API key and secret, or use Cookie authentication"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"service_number\": \"12345\",\n  \"category\": \"Officer\",\n  \"personnel_name\": \"John Doe\",\n  \"first_name\": \"John\",\n  \"middle_name\": \"Michael\",\n  \"surname\": \"Doe\",\n  \"phone_number\": \"08012345678\",\n  \"remarks\": \"Test personnel record\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/method/nacstnew.irpms_api.personnel.create_personnel",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"method",
+						"nacstnew.irpms_api.personnel.create_personnel"
+					]
+				},
+				"description": "Creates a new Personnel record.\n\n**Required Fields:**\n- service_number (unique)\n- category (must exist in Personnel Category)\n- personnel_name\n\n**Optional Fields:**\n- first_name, middle_name, other_names, surname\n- type_of_commission, course\n- phone_number, phone_number_2\n- remarks, personnel_image, personnel_full_picture\n- data_import_reference, dtos\n- personnel_unit_verified"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

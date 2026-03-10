@@ -26,6 +26,18 @@ class Personnel(Document):
 
 
 @frappe.whitelist()
+def recalculate_personnel_specialties(service_number):
+	"""Whitelisted API to recalculate main_primary_specialty, main_secondary_specialty,
+	and main_auxiliary_specialty for a Personnel record on demand.
+	
+	Delegates to the shared helper in course_attended to keep logic in one place.
+	"""
+	from nacstnew.nacstnew.doctype.course_attended.course_attended import update_personnel_specialties
+	update_personnel_specialties(service_number)
+	return {"status": "ok", "service_number": service_number}
+
+
+@frappe.whitelist()
 def get_posting_history_html(service_number):
 	"""Generate HTML table for posting history from Posting Authority Details"""
 	if not service_number:
@@ -259,7 +271,8 @@ def get_courses_attended_html(service_number):
 			"course_start_date",
 			"course_end_date",
 			"grade",
-			"course_report"
+			"course_report",
+			"specialty"
 		],
 		order_by="course_start_date desc, creation desc"
 	)
@@ -298,6 +311,7 @@ def get_courses_attended_html(service_number):
 				<th>End Date</th>
 				<th>Grade</th>
 				<th>Course Report</th>
+				<th>Specialty</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -322,6 +336,7 @@ def get_courses_attended_html(service_number):
 				<td>{end_date}</td>
 				<td>{frappe.utils.escape_html(record.grade or "")}</td>
 				<td>{course_report}</td>
+				<td>{frappe.utils.escape_html(record.specialty or "")}</td>
 			</tr>
 		"""
 	
@@ -416,10 +431,14 @@ def get_promotion_history_html(service_number):
 
 @frappe.whitelist()
 def get_personnel_strength_returns_html(service_number):
+	# return "<p>No strength returns records found for this personnel.</p>"
 	"""Generate HTML table for strength returns from Strength Returns Details child table"""
 	if not service_number:
 		return "<p>No service number provided.</p>"
-	
+	#check if personnel record exist in strength returns
+	exists = frappe.db.exists("Strength Returns Details", {"personnel": service_number})
+	if not exists:
+		return "<p>No strength returns records found for this personnel.</p>"
 	# Query all Strength Returns Details records for this service number from submitted Strength Returns documents
 	strength_returns_records = frappe.db.sql("""
 		SELECT 

@@ -32,7 +32,7 @@ if (typeof window.NAVIGATION_ITEMS === 'undefined') {
 			label: 'Multiple Strength Returns',
 			icon: 'fa-clone'
 		},
-		
+
 		{
 			route: 'units-view2',
 			label: 'Units View 2 (Compact)',
@@ -82,11 +82,11 @@ if (typeof window.NAVIGATION_ITEMS === 'undefined') {
 function getNavigationSidebarCSS(pagePrefix) {
 	const prefix = pagePrefix || 'nav';
 	const styleId = `navigation-sidebar-css-${prefix}`;
-	
+
 	if (document.getElementById(styleId)) {
 		return ''; // CSS already injected for this page
 	}
-	
+
 	const style = document.createElement('style');
 	style.id = styleId;
 	style.textContent = `
@@ -177,31 +177,31 @@ function getNavigationSidebarCSS(pagePrefix) {
  */
 function getNavigationSidebar(activeRoute, pagePrefix) {
 	const prefix = pagePrefix || 'nav';
-	
+
 	// Inject CSS for this page
 	getNavigationSidebarCSS(prefix);
-	
+
 	let html = `
 		<div class="${prefix}-nav-sidebar">
 			<div class="${prefix}-nav-sidebar-title">
-				<i class="fa fa-bars"></i> NACST
+				<i class="fa fa-bars"></i> IRPMS
 			</div>
 	`;
-	
-	window.NAVIGATION_ITEMS.forEach(function(item) {
+
+	window.NAVIGATION_ITEMS.forEach(function (item) {
 		const isActive = item.route === activeRoute;
 		const activeClass = isActive ? 'active' : '';
-		const onClick = item.route === '#' 
-			? '' 
+		const onClick = item.route === '#'
+			? ''
 			: `onclick="frappe.set_route('${item.route}'); return false;"`;
-		
+
 		html += `
 			<a href="#" class="${prefix}-nav-item ${activeClass}" ${onClick}>
 				<i class="fa ${item.icon}"></i> ${item.label}
 			</a>
 		`;
 	});
-	
+
 	html += `</div>`;
 	return html;
 }
@@ -216,7 +216,7 @@ function hideDefaultSidebarCSS(pageName) {
 	if (document.getElementById(styleId)) {
 		return ''; // CSS already injected for this page
 	}
-	
+
 	const style = document.createElement('style');
 	style.id = styleId;
 	style.textContent = `

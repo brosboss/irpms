@@ -57,6 +57,12 @@
   "promotion_history_tab",
   "personnel_promotion_history",
   "courses_attended_tab",
+  "main_primary_specialty",
+  "column_break_vxwz",
+  "main_secondary_specialty",
+  "column_break_qoay",
+  "main_auxiliary_specialty",
+  "section_break_bozv",
   "courses_attended",
   "brief_tab",
   "personnel_brief",
@@ -407,6 +413,33 @@
    "fieldtype": "Data",
    "label": "Type",
    "read_only": 1
+  },
+  {
+   "fieldname": "main_primary_specialty",
+   "fieldtype": "Data",
+   "label": "Main Primary Specialty"
+  },
+  {
+   "fieldname": "main_secondary_specialty",
+   "fieldtype": "Data",
+   "label": "Main Secondary Specialty"
+  },
+  {
+   "fieldname": "main_auxiliary_specialty",
+   "fieldtype": "Data",
+   "label": "Main Auxiliary Specialty"
+  },
+  {
+   "fieldname": "column_break_vxwz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qoay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_bozv",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
@@ -414,7 +447,7 @@
  "image_field": "personnel_image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-20 17:30:23.740157",
+ "modified": "2026-03-02 16:38:32.933527",
  "modified_by": "Administrator",
  "module": "Nacstnew",
  "name": "Personnel",

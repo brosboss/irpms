@@ -5,14 +5,31 @@ frappe.ui.form.on("Personnel", {
 	refresh(frm) {
 		// Add View Changes button
 		if (!frm.is_new() && frm.docname) {
-			frm.add_custom_button(__('View Changes'), function() {
+			frm.add_custom_button(__('View Changes'), function () {
 				show_document_changes(frm.doctype, frm.docname);
 			}, __('Tools'));
+
+			// Add Recalculate Specialties button (only when personnel has a service number)
+			if (frm.doc.service_number) {
+				frm.add_custom_button(__('Recalculate Specialties'), function () {
+					frappe.show_alert({ message: __('Recalculating specialties...'), indicator: 'blue' });
+					frappe.call({
+						method: 'nacstnew.nacstnew.doctype.personnel.personnel.recalculate_personnel_specialties',
+						args: { service_number: frm.doc.service_number },
+						callback: function (r) {
+							if (!r.exc) {
+								frappe.show_alert({ message: __('Specialties updated successfully.'), indicator: 'green' });
+								frm.reload_doc();
+							}
+						}
+					});
+				}, __('Tools'));
+			}
 		}
-		
+
 		// Load personnel image
 		load_personnel_image(frm);
-		
+
 		// Generate posting history HTML table on document load/refresh
 		if (frm.doc.service_number) {
 			load_posting_history(frm);
@@ -39,11 +56,14 @@ frappe.ui.form.on("Personnel", {
 			frm.refresh_field("personnel_attsdets");
 		}
 	},
-	personnel_image: function(frm) {
+	personnel_image: function (frm) {
 		// Update image when personnel_image field changes
 		load_personnel_image(frm);
 	},
-	service_number: function(frm) {
+	service_number: function (frm) {
+		if (frm.is_new()) {
+			return;
+		}
 		// Regenerate posting history, courses attended, promotion history, and brief when service number changes
 		if (frm.doc.service_number) {
 			load_posting_history(frm);
@@ -70,31 +90,31 @@ frappe.ui.form.on("Personnel", {
 			frm.refresh_field("personnel_attsdets");
 		}
 	},
-	personnel_name: function(frm) {
+	personnel_name: function (frm) {
 		// Convert to uppercase
 		if (frm.doc.personnel_name) {
 			frm.set_value("personnel_name", frm.doc.personnel_name.toUpperCase());
 		}
 	},
-	other_names: function(frm) {
+	other_names: function (frm) {
 		// Convert to uppercase
 		if (frm.doc.other_names) {
 			frm.set_value("other_names", frm.doc.other_names.toUpperCase());
 		}
 	},
-	first_name: function(frm) {
+	first_name: function (frm) {
 		// Convert to uppercase
 		if (frm.doc.first_name) {
 			frm.set_value("first_name", frm.doc.first_name.toUpperCase());
 		}
 	},
-	middle_name: function(frm) {
+	middle_name: function (frm) {
 		// Convert to uppercase
 		if (frm.doc.middle_name) {
 			frm.set_value("middle_name", frm.doc.middle_name.toUpperCase());
 		}
 	},
-	surname: function(frm) {
+	surname: function (frm) {
 		// Convert to uppercase
 		if (frm.doc.surname) {
 			frm.set_value("surname", frm.doc.surname.toUpperCase());
@@ -108,9 +128,9 @@ function load_personnel_image(frm) {
 	if (!image_field) {
 		return;
 	}
-	
+
 	let personnel_image = frm.doc.personnel_image;
-	
+
 	if (!personnel_image) {
 		// No image attached, show placeholder
 		let placeholder_html = `
@@ -123,7 +143,7 @@ function load_personnel_image(frm) {
 		image_field.set_value(placeholder_html);
 		return;
 	}
-	
+
 	// Get the file URL - handle Frappe file paths
 	let image_url = personnel_image;
 	if (image_url.startsWith('/files/') || image_url.startsWith('/private/files/')) {
@@ -132,7 +152,7 @@ function load_personnel_image(frm) {
 		// If it's just a filename, construct the path
 		image_url = window.location.origin + '/files/' + image_url;
 	}
-	
+
 	// Create image HTML with styling
 	let image_html = `
 		<div style="text-align: center; padding: 20px;">
@@ -148,7 +168,7 @@ function load_personnel_image(frm) {
 				 onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div style=\\'text-align: center; padding: 40px 20px; background: #f8f9fa; border-radius: 8px; border: 2px dashed #dee2e6;\\'><i class=\\'fa fa-exclamation-triangle\\' style=\\'font-size: 48px; color: #ffc107; margin-bottom: 15px;\\'></i><p style=\\'color: #6c757d; font-size: 14px; margin: 0;\\'>Error loading image. Please check the image file.</p></div>';" />
 		</div>
 	`;
-	
+
 	// Set the HTML content
 	image_field.df.options = image_html;
 	image_field.set_value(image_html);
@@ -161,7 +181,7 @@ function load_posting_history(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Posting history HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -208,7 +228,7 @@ function load_posting_history(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading posting history:", r);
 			let html_field = frm.get_field("personnel_posting_history_html");
 			if (html_field) {
@@ -229,7 +249,7 @@ function load_courses_attended(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Courses attended HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -276,7 +296,7 @@ function load_courses_attended(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading courses attended:", r);
 			let html_field = frm.get_field("courses_attended");
 			if (html_field) {
@@ -297,7 +317,7 @@ function load_promotion_history(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Promotion history HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -344,7 +364,7 @@ function load_promotion_history(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading promotion history:", r);
 			let html_field = frm.get_field("personnel_promotion_history");
 			if (html_field) {
@@ -365,7 +385,7 @@ function load_personnel_brief(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Personnel brief HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -412,7 +432,7 @@ function load_personnel_brief(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading personnel brief:", r);
 			let html_field = frm.get_field("personnel_brief");
 			if (html_field) {
@@ -433,7 +453,7 @@ function load_personnel_mission(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Mission history HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -480,7 +500,7 @@ function load_personnel_mission(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading mission history:", r);
 			let html_field = frm.get_field("personnel_mission");
 			if (html_field) {
@@ -501,7 +521,7 @@ function load_personnel_strength_returns(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Strength returns HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -548,7 +568,7 @@ function load_personnel_strength_returns(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading strength returns:", r);
 			let html_field = frm.get_field("personnel_strength_returns");
 			if (html_field) {
@@ -569,7 +589,7 @@ function load_personnel_attsdets(frm) {
 		args: {
 			service_number: frm.doc.service_number
 		},
-		callback: function(r) {
+		callback: function (r) {
 			if (r.message) {
 				console.log("Atts/Dets history HTML received:", r.message);
 				// Set the value using the field control directly (HTML fields use df.options)
@@ -616,7 +636,7 @@ function load_personnel_attsdets(frm) {
 				}
 			}
 		},
-		error: function(r) {
+		error: function (r) {
 			console.error("Error loading attachment/detachment history:", r);
 			let html_field = frm.get_field("personnel_attsdets");
 			if (html_field) {

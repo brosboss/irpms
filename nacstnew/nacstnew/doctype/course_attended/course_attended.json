@@ -9,6 +9,7 @@
   "section_break_kmdp",
   "course_reference",
   "column_break_gglj",
+  "specialty",
   "section_break_mibt",
   "service_number",
   "personnel_name",
@@ -132,6 +133,13 @@
   {
    "fieldname": "column_break_gglj",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "specialty",
+   "fieldtype": "Select",
+   "label": "Specialty",
+   "options": "\nPrimary Specialty\nSecondary Specialty\nAuxiliary Specialty",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -139,11 +147,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-12-31 14:36:02.977513",
+ "modified": "2026-03-02 16:38:03.421408",
  "modified_by": "Administrator",
  "module": "Nacstnew",
  "name": "Course Attended",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
